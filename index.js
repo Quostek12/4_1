@@ -17,8 +17,19 @@ app.get('/math/circle/:r', (req, res) => {
   );
 });
 
-//TODO2
-
+app.get('/math/rectangle/:width/:height', (req, res) => {
+//TODO1  
+  let rwidth = req.params.width
+  let rheight = req.params.height
+  let perimeter = `${2*(rwidth + rheight)}`
+  let area =`${rwidth * rheight}`
+  res.json(
+    {
+      "area": area,
+      "perimeter": perimeter
+    }
+  );
+});
 
 //TODO3
 
