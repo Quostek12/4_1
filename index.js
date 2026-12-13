@@ -6,7 +6,15 @@ const app = express();
 // define endpoint for exercise 1 here
 app.get('/math/circle/:r', (req, res) => {
 //TODO1  
-  res.json(result);
+  let r = req.params.r
+  let circumference = `${2*3.14*r}`
+  let area =`${3.14*r^2}`
+  res.json(
+    {
+      "area": area,
+      "circumference": circumference
+    }
+  );
 });
 
 //TODO2
