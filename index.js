@@ -19,8 +19,8 @@ app.get('/math/circle/:r', (req, res) => {
 
 app.get('/math/rectangle/:width/:height', (req, res) => {
 //TODO1  
-  let rwidth = req.params.width
-  let rheight = req.params.height
+  let rwidth = Number(req.params.width)
+  let rheight = Number(req.params.height)
   let perimeter = `${2*(rwidth + rheight)}`
   let area =`${rwidth * rheight}`
   res.json(
@@ -34,8 +34,8 @@ app.get('/math/rectangle/:width/:height', (req, res) => {
 //TODO3
 app.get('/math/power/:base/:exponent', (req, res) => {
 //TODO1  
-  let base = req.params.base
-  let exponent = req.params.exponent
+  let base = Number(req.params.base)
+  let exponent = Number(req.params.exponent)
   let isRoot = req.query.root
 
   let result = `${Math.pow(base, exponent)}`
