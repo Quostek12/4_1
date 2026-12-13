@@ -43,7 +43,7 @@ app.get('/math/power/:base/:exponent', (req, res) => {
     isRoot ? 
     {
       "result": result,
-      "root": `${Math.pow(result, 1/exponent)}`
+      "root": `${Math.pow(base, 1/exponent)}`
     } :
     {
       "result": result
