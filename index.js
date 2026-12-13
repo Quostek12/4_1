@@ -32,7 +32,24 @@ app.get('/math/rectangle/:width/:height', (req, res) => {
 });
 
 //TODO3
+app.get('/math/power/:base/:exponent', (req, res) => {
+//TODO1  
+  let base = req.params.base
+  let exponent = req.params.exponent
+  let isRoot = req.query.root
 
+  let result = `${Math.pow(base, exponent)}`
+  res.json(
+    isRoot ? 
+    {
+      "result": result,
+      "root": `${Math.pow(result, 1/exponent)}`
+    } :
+    {
+      "result": result
+    }
+  );
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
